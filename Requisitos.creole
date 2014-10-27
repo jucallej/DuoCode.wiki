@@ -4,6 +4,8 @@ localhost/duocode/rest/usuarios/
 * Post: olvideContrasenha(mail) return bien_mal;
 * Post: olvideContrasenha(NombreCompleto) return bien_mal;
 * Post: registro(usuario, correo, contrasenha) return token, idUsuario;
+* Post: amigos(idUsiario, token) return amigos[];
+* Post: infoAmigos(idUsiario) return infoAmigo;
 
 localhost/duocode/rest/cursos/
 * Post: cursos() return cursos[];
