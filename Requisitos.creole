@@ -1,6 +1,8 @@
 localhost/duocode/rest/usuarios/
 * Post: login(usuario, contrasenha) return token, idUsuario, informacionVaria;
 * Post: olvideContrasenha(usuario) return bien_mal;
+* Post: olvideContrasenha(mail) return bien_mal;
+* Post: olvideContrasenha(NombreCompleto) return bien_mal;
 * Post: registro(usuario, correo, contrasenha) return token, idUsuario;
 
 localhost/duocode/rest/cursos/
