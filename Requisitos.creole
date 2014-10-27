@@ -1,19 +1,22 @@
-[Opcional]
-
 localhost/duocode/rest/usuarios/
 * Post: login(usuario, contrasenha) return token, idUsuario, informacionVaria;
+* Post: olvideContrasenha(usuario) return bien_mal;
 * Post: registro(usuario, correo, contrasenha) return token, idUsuario;
 
 localhost/duocode/rest/cursos/
+* Post: cursos() return cursos[];
 * Post: cursos([idUsuario, token]) return cursos[];
 
 localhost/duocode/rest/temas/idCuso
+* Post: temas() return temas[];
 * Post: temas([idUsuario, token]) return temas[];
 
 localhost/duocode/rest/temas/idCuso/idTema
+* Post: lecciones() return lecciones[];
 * Post: lecciones([idUsuario, token]) return lecciones[];
 
 localhost/duocode/rest/leccion/idCuso/idTema/idLeccion 
+* Post: leccion() return ejercicios[];
 * Post: leccion([idUsuario, token]) return ejercicios[];
 * Post: finLeccion(idUsuario, token) return puntos;
 
