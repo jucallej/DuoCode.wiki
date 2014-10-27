@@ -1,0 +1,3 @@
+Ruta
+Get
+Post
