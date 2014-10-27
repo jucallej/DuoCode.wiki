@@ -1,3 +1,4 @@
 Ruta
 Get
 Post
+editado
