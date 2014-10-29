@@ -1,4 +1,4 @@
-De un usuario podemos crearlo, borrarlo, obtener información para recuperar la contraseña, ver los amigos, buscar nuevos amigos y confirmarlos.
+De un usuario podemos crearlo, borrarlo, obtener información para recuperar la contraseña.Puedes ver los favoritos.Votar ejercicios candidatos. (Y generar candidatos??????????)
 localhost/duocode/rest/usuarios/
 * Post: login(usuario, contrasenha) return token, idUsuario, informacionVaria;
 * Post: borrarCuenta(usuario, token, contrasenha) return bien_mal;
@@ -6,12 +6,9 @@ localhost/duocode/rest/usuarios/
 * Post: olvideContrasenha(mail) return bien_mal;
 * Post: olvideContrasenha(NombreCompleto) return bien_mal;
 * Post: registro(usuario, correo, contrasenha) return token, idUsuario;
-* Post: amigos(idUsiario, token) return amigos[];
-* Post: infoAmigos(idUsiario) return infoAmigo;
-* Post: anhadirAmigos(idUsiario, idAmigo) return bien_mal;
-* Post: borrarAmigos(idUsiario, idAmigo) return bien_mal;
-* Post: buscarAmigos(idUsiario, nombreUsuario) return idUsuario[];
-* Post: confirmacionAmigos(idUsiario, idAmigo, aceptoNoAcepto) return bien_mal;
+* Post: verFavorito(idUsuario, token) return ejercicios[];
+* Post: generaCandidato(idUsuario, token, idEjercicio, lenguaje, textoCandidato);?????????????????
+* Post: votaCandidato(idUsuario, token, idEjercicio, idCandidato, siNo);
 
 Podemos ver todos los cursos, y ver los cursos que ya hemos empezado con su progreso.
 localhost/duocode/rest/cursos/
@@ -34,7 +31,10 @@ localhost/duocode/rest/leccion/idCuso/idTema/idLeccion
 * Post: leccion([idUsuario, token]) return ejercicios[];
 * Post: finLeccion(idUsuario, token) return puntos;
 
-Podemos ver ejercicio particular y corregirlo.
+Podemos ver ejercicio particular y corregirlo. Puedes marcar favoritos. Y ver los posibles candidatos. (y generar candidatos????)
 localhost/duocode/rest/ejercicio/idCuso/idTema/idLeccion/idEjercicio
 * Post: corregir(idUsuario, token, respuesta) return bien_mal;
+* Post: hacerFavorito(idUsuario, token);
+* Post: generaCandidato(idUsuario, token, textoCandidato, lenguaje);????????????
 * Post: ejercicio(idUsuario, token) return ejercicio;
+* Post: verCandidatos() return candidatos[];
