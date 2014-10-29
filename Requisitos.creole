@@ -1,11 +1,17 @@
+
 localhost/duocode/rest/usuarios/
 * Post: login(usuario, contrasenha) return token, idUsuario, informacionVaria;
+* Post: borrarCuenta(usuario, token, contrasenha) return bien_mal;
 * Post: olvideContrasenha(usuario) return bien_mal;
 * Post: olvideContrasenha(mail) return bien_mal;
 * Post: olvideContrasenha(NombreCompleto) return bien_mal;
 * Post: registro(usuario, correo, contrasenha) return token, idUsuario;
 * Post: amigos(idUsiario, token) return amigos[];
 * Post: infoAmigos(idUsiario) return infoAmigo;
+* Post: anhadirAmigos(idUsiario, idAmigo) return bien_mal;
+* Post: borrarAmigos(idUsiario, idAmigo) return bien_mal;
+* Post: buscarAmigos(idUsiario, nombreUsuario) return idUsuario[];
+* Post: confirmacionAmigos(idUsiario, idAmigo, aceptoNoAcepto) return bien_mal;
 
 localhost/duocode/rest/cursos/
 * Post: cursos() return cursos[];
