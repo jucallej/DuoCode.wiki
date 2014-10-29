@@ -1,4 +1,4 @@
-
+De un usuario podemos crearlo, borrarlo, obtener información para recuperar la contraseña, ver los amigos, buscar nuevos amigos y confirmarlos.
 localhost/duocode/rest/usuarios/
 * Post: login(usuario, contrasenha) return token, idUsuario, informacionVaria;
 * Post: borrarCuenta(usuario, token, contrasenha) return bien_mal;
@@ -13,23 +13,28 @@ localhost/duocode/rest/usuarios/
 * Post: buscarAmigos(idUsiario, nombreUsuario) return idUsuario[];
 * Post: confirmacionAmigos(idUsiario, idAmigo, aceptoNoAcepto) return bien_mal;
 
+Podemos ver todos los cursos, y ver los cursos que ya hemos empezado con su progreso.
 localhost/duocode/rest/cursos/
 * Post: cursos() return cursos[];
 * Post: cursos([idUsuario, token]) return cursos[];
 
+Podemos ver todos los temas de cada curso, y ver su progreso si proporcionamos información del usuario.
 localhost/duocode/rest/temas/idCuso
 * Post: temas() return temas[];
 * Post: temas([idUsuario, token]) return temas[];
 
+Podemos ver todos los lecciones de cada tema, y ver su progreso si proporcionamos información del usuario.
 localhost/duocode/rest/temas/idCuso/idTema
 * Post: lecciones() return lecciones[];
 * Post: lecciones([idUsuario, token]) return lecciones[];
 
+Podemos ver todos los ejercicios de cada lección, y ver su progreso si proporcionamos información del usuario. También podemos marcar que una lección se ha terminado (ya se encargar de poner puntos).
 localhost/duocode/rest/leccion/idCuso/idTema/idLeccion 
 * Post: leccion() return ejercicios[];
 * Post: leccion([idUsuario, token]) return ejercicios[];
 * Post: finLeccion(idUsuario, token) return puntos;
 
+Podemos ver ejercicio particular y corregirlo.
 localhost/duocode/rest/ejercicio/idCuso/idTema/idLeccion/idEjercicio
 * Post: corregir(idUsuario, token, respuesta) return bien_mal;
 * Post: ejercicio(idUsuario, token) return ejercicio;
