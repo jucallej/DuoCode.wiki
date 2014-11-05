@@ -1,3 +1,22 @@
+**localhost/duocode/rest/temas**
+El get nos devuelve todos los temas
+GET -->
+{
+[{},
+{}]
+}
+
+
+
+
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////
+Viejo
+
 De un usuario podemos crearlo, borrarlo, obtener información para recuperar la contraseña.Puedes ver los favoritos.Votar ejercicios candidatos. (Y generar candidatos??????????)
 localhost/duocode/rest/usuarios/
 * Post: login(usuario, contrasenha) return token, idUsuario, informacionVaria;
