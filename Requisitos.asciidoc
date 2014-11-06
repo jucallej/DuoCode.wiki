@@ -1,11 +1,62 @@
-**localhost/duocode/rest/temas**
+*localhost/duocode/rest/temas*
+
 El get nos devuelve todos los temas
-GET -->
+
+*GET* -->
+
 {
-[{},
-{}]
+[{"urlTema":"localhost/duocode/rest/temas/idTema1"},
+{"urlTema":"localhost/duocode/rest/temas/idTema2"}]
 }
 
+Con el post creamos un tema nuevo
+
+*POST (titulo, descripción)* -->
+
+{"error":"bien",
+"id": "idTemaNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
+
+*localhost/duocode/rest/temas/idTema*
+
+El get nos devuelve los datos del tema, y los ejercicios que tiene el tema
+
+*GET* -->
+
+{
+"id": "idTema",
+"titulo": "titulo del tema (ej. bucles)",
+"descripcion" : "descripción del tema (los bucles hacen bla bla)",
+"ejercicios": [{"ejercicio":"localhost/duocode/rest/temas/idTema/idEjercicio1"},
+{"ejercicio":"localhost/duocode/rest/temas/idTema/idEjercicio2"}]
+}
+
+Con el post creamos un ejercicio nuevo
+
+*POST (titulo, descripción)* -->
+
+{"error":"bien",
+"id": "idEjercicoNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
+
+*localhost/duocode/rest/temas/idTema/idEjercicio*
+
+El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejercicio (con el id de los lenguajes asociados)
+
+*GET* -->
+
+{
+"id": "idEjercicio",
+"titulo": "titulo del tema (ej. bucles)",
+"descripcion" : "descripción del tema (los bucles hacen bla bla)",
+"enunciados": [{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1"},
+{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado2", "idLenguaje": "2"}]
+}//1 podría ser java y 2 podría ser c por ej.
+
+Con el post creamos un enunciado nuevo
+
+*POST (titulo, lenguaje, enunciado)* -->
+
+{"error":"bien",
+"id": "idEnunciadoNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
 
 
 
