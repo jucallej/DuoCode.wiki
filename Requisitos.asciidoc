@@ -2,7 +2,7 @@
 
 El get nos devuelve todos los temas
 
-*GET* -->
+*GET* ->
 
 {
 [{"urlTema":"localhost/duocode/rest/temas/idTema1"},
@@ -11,7 +11,7 @@ El get nos devuelve todos los temas
 
 Con el post creamos un tema nuevo
 
-*POST (titulo, descripción)* -->
+*POST (titulo, descripción)* ->
 
 {"error":"bien",
 "id": "idTemaNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
@@ -20,7 +20,7 @@ Con el post creamos un tema nuevo
 
 El get nos devuelve los datos del tema, y los ejercicios que tiene el tema
 
-*GET* -->
+*GET* ->
 
 {
 "id": "idTema",
@@ -32,7 +32,7 @@ El get nos devuelve los datos del tema, y los ejercicios que tiene el tema
 
 Con el post creamos un ejercicio nuevo
 
-*POST (titulo, descripción)* -->
+*POST (titulo, descripción)* ->
 
 {"error":"bien",
 "id": "idEjercicoNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
@@ -41,22 +41,42 @@ Con el post creamos un ejercicio nuevo
 
 El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejercicio (con el id de los lenguajes asociados)
 
-*GET* -->
+*GET* ->
 
 {
 "id": "idEjercicio",
 "titulo": "titulo del tema (ej. bucles)",
-"descripcion" : "descripción del tema (los bucles hacen bla bla)",
+"descripcion" : "descripción del ejercicio",
 "enunciados": [{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1"},
 {"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado2", "idLenguaje": "2"}]
 }//1 podría ser java y 2 podría ser c por ej.
 
 Con el post creamos un enunciado nuevo
 
-*POST (titulo, lenguaje, enunciado)* -->
+*POST (titulo, lenguaje, enunciado)* ->
 
 {"error":"bien",
 "id": "idEnunciadoNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
+
+*localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado*
+
+El get nos devuelve los datos del enunciado
+
+*GET* ->
+
+{
+"id": "idEnunciado",
+"titulo": "titulo del enunciado",
+"idLenguaje" : "idLenguaje1",
+"enunciados": [{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1"},
+{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado2", "idLenguaje": "2"}]
+}//1 podría ser java y 2 podría ser c por ej.
+
+Con el post corregimos un enunciado
+
+*POST (idLenguajeDestino, textoACorregir)* ->
+
+{"correcto":"si"} //Devuelve sí si tu solución es correcta y no si te has equivocado
 
 
 
