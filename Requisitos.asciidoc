@@ -78,10 +78,37 @@ Con el post corregimos un enunciado
 
 {"correcto":"si"} //Devuelve sí si tu solución es correcta y no si te has equivocado
 
+*CANDIDATOS*
 
+El GET devuelve los candidatos de un enunciado
 
+*GET* ->
 
+{
+"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1",
+"candidatos": [{"idCandidato":"idCandidato1", "posibleSolucion": "[codigo]", "votos": "[nº de votos]"},
+{"idCandidato":"idCandidato1", "posibleSolucion": "[codigo]", "votos": "[nº de votos]"}]
+},
 
+POST para generar un candidato
+
+*POST* -> 
+
+{
+"idCandidato": "idCandidatoX", 
+"idEnunciado":"idEnunciado1", 
+"posibleSolucion": "[codigo]"
+}
+
+PUT para modificar el número de votos
+
+*PUT* ->
+
+{
+"idCandidato": "idCandidatoX", 
+"tipoVoto":"pos/neg",
+"idUsuario":"nick" ??? (para que no pueda votar más de una vez)
+}
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
