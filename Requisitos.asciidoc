@@ -1,6 +1,12 @@
+Este documento está organizado con una serie de url que representan los distintos recursos que se pueden consultar, y después los métodos get, post, put etc.
+
+Si el método tiene parámetros que necesita se especificará, y después se pondrá un ejemplo de lo que devolvería el método.
+ 
+
+
 *localhost/duocode/rest/temas*
 
-El get nos devuelve todos los temas
+El get nos devuelve todos los temas que existen
 
 *GET* ->
 
@@ -9,35 +15,62 @@ El get nos devuelve todos los temas
 {"urlTema":"localhost/duocode/rest/temas/idTema2"}]
 }
 
-Con el post creamos un tema nuevo
+Con el post creamos un tema nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-*POST (titulo, descripción)* ->
+*POST (titulo, descripción, idUsuario)* ->
 
-{"error":"bien",
-"id": "idTemaNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
+{"id": "idTemaNuevo"} 
+
+
 
 *localhost/duocode/rest/temas/idTema*
 
-El get nos devuelve los datos del tema, y los ejercicios que tiene el tema
+El get nos devuelve los datos del tema, y las lecciones que tiene el tema
 
 *GET* ->
 
 {
 "id": "idTema",
 "titulo": "titulo del tema (ej. bucles)",
-"descripcion" : "descripción del tema (los bucles hacen bla bla)",
-"ejercicios": [{"ejercicio":"localhost/duocode/rest/temas/idTema/idEjercicio1"},
-{"ejercicio":"localhost/duocode/rest/temas/idTema/idEjercicio2"}]
+"descripcion" : "descripción del tema (ej. los bucles hacen bla bla)",
+"lecciones": 
+[{"leccion":"localhost/duocode/rest/temas/idTema/idLeccion1"},
+{"leccion":"localhost/duocode/rest/temas/idTema/idLeccion2"}]
 }
 
-Con el post creamos un ejercicio nuevo
+Con el post creamos una leccion nueva (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-*POST (titulo, descripción)* ->
+*POST (titulo, descripción, idUsuario)* ->
 
-{"error":"bien",
-"id": "idEjercicoNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
+{"id": "idLeccionNuevo"}
 
-*localhost/duocode/rest/temas/idTema/idEjercicio*
+
+
+*localhost/duocode/rest/temas/idTema/idLeccion*
+
+El get nos devuelve los datos de la leccion, y los ejercicios que tiene la leccion. Opcionalmente, se le podrá pasar un usuario, y que nos diga si esta lección ya ha sido completada o no. En caso de que no se le pase nada, el get nos dirá que no la hemos completado (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
+
+*GET (idUsuario)* -> //Opcional
+
+{
+"id": "idLeccion",
+"titulo": "titulo de la leccion (ej. bucles facil)",
+"descripcion" : "descripción de la leccion (ej. primeros bucles para practicar)",
+"completada" : "si/no",
+"ejercicios": 
+[{"ejercicio":"localhost/duocode/rest/temas/idTema/idLeccion/idEjercicio1"},
+{"ejercicio":"localhost/duocode/rest/temas/idTema/idLeccion/idEjercicio2"}]
+}
+
+Con el post creamos un ejercicio nuevo. Este ejercicio estará vació y solo valdrá para añadirle nuevos enunciados en el futuro (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
+
+*POST (idUsuario)* ->
+
+{"id": "idEjercicoNuevo"}
+
+
+
+*localhost/duocode/rest/temas/idTema/idLeccion/idEjercicio*
 
 El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejercicio (con el id de los lenguajes asociados)
 
@@ -45,20 +78,20 @@ El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejerc
 
 {
 "id": "idEjercicio",
-"titulo": "titulo del tema (ej. bucles)",
-"descripcion" : "descripción del ejercicio",
-"enunciados": [{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1"},
+"enunciados": 
+[{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1"},
 {"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado2", "idLenguaje": "2"}]
 }//1 podría ser java y 2 podría ser c por ej.
 
-Con el post creamos un enunciado nuevo
+Con el post creamos un enunciado nuevo (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-*POST (titulo, lenguaje, enunciado)* ->
+*POST (idLenguaje, codigo, idUsuario)* ->
 
-{"error":"bien",
-"id": "idEnunciadoNuevo"} //Si hubiera algún problema se devolvería aquí el código de error
+{"id": "idEnunciadoNuevo"}
 
-*localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado*
+
+
+*localhost/duocode/rest/temas/idTema/idLeccion/idEjercicio/idEnunciado*
 
 El get nos devuelve los datos del enunciado
 
@@ -66,11 +99,9 @@ El get nos devuelve los datos del enunciado
 
 {
 "id": "idEnunciado",
-"titulo": "titulo del enunciado",
+"codigo": "codigo del enunciado a resolver",
 "idLenguaje" : "idLenguaje1",
-"enunciados": [{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado1", "idLenguaje": "1"},
-{"enunciado":"localhost/duocode/rest/temas/idTema/idEjercicio/idEnunciado2", "idLenguaje": "2"}]
-}//1 podría ser java y 2 podría ser c por ej.
+}
 
 Con el post corregimos un enunciado
 
@@ -78,7 +109,9 @@ Con el post corregimos un enunciado
 
 {"correcto":"si"} //Devuelve sí si tu solución es correcta y no si te has equivocado
 
-*CANDIDATOS*
+
+
+*localhost/duocode/rest/candidatos*
 
 El GET devuelve los candidatos de un enunciado
 
