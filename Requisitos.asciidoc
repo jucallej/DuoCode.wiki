@@ -68,6 +68,12 @@ Con el post creamos un ejercicio nuevo. Este ejercicio estará vació y solo val
 
 {"id": "idEjercicoNuevo"}
 
+Con el put marcamos una lección como terminada por el usuario (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
+
+*PUT (idUsuario)* ->
+
+{"correcto": "si/no"}
+
 
 
 *localhost/duocode/rest/temas/idTema/idLeccion/idEjercicio*
