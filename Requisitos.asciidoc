@@ -134,14 +134,12 @@ El GET devuelve todos los candidatos que hay
 
 POST generamos un nuevo candidato (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-*POST (Codigo, idEjercico, idLenguaje, idUsuario)* -> 
+*POST (Codigo, idEjercicio, idLenguaje, idUsuario)* -> 
 
 {
-"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos, el idLenguaje no existe etc.)
+"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error 
 "idCandidato": "idCandidatoX"
 }
-¿¿¿¿¿¿¿¿los candidatos se supone que son posibles enunciados no?,  para crearlos hace falta un ejercicio, que van a solucionar en otro lenguaje que no están resueltos, y el enunciado ya lo crearían ellos y sería nuevo no? yo he entendido esto, pero tampoco me acuerdo exactamente. Y el enunciado este que crearían no tendría que estar marcado de alguna manera? como que ese enunciado no debe mostrarse todavía si pedimos los enunciados de un ejercicio (porque todavía no es valido). Se podría poner otro campo en enunciado en plan valido = si/no o algo así. No se esto igual está mal, no lo tengo muy claro... ?????????
-
 
 
 *localhost/duocode/rest/candidatos/idCandidato*
