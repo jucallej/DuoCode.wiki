@@ -284,8 +284,8 @@ El GET devuelve la informacion asociada a un usuario (suponemos que al final est
 "favoritos" : [{"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "idLenguajeOrigien": "1", "idLenguajeDestino": "2"},
 {"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio2", "idLenguajeOrigien": "3", "idLenguajeDestino": "2"}],
 
-"historialEjercicios" : [{"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "idLenguajeOrigien": "1", "idLenguajeDestino": "2", "codigo": "codigo enviado", "fecha": "17/11/2014", "puntuacion" : "2 (suponemos que será un int y que a partir de un umbral lo consideraremos correcto)"},
-{"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio2", "idLenguajeOrigien": "3", "idLenguajeDestino": "4", "codigo": "codigo enviado", "fecha": "18/11/2014", "puntuacion" : "7 (suponemos que será un int y que a partir de un umbral lo consideraremos correcto)"}],
+"historialEjercicios" : [{"idEnvio": "1", "ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "idLenguajeOrigien": "1", "idLenguajeDestino": "2", "codigo": "codigo enviado", "fecha": "17/11/2014", "puntuacion" : "2 (suponemos que será un int y que a partir de un umbral lo consideraremos correcto)"},
+{"idEnvio": "2", "ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio2", "idLenguajeOrigien": "3", "idLenguajeDestino": "4", "codigo": "codigo enviado", "fecha": "18/11/2014", "puntuacion" : "7 (suponemos que será un int y que a partir de un umbral lo consideraremos correcto)"}],
 
 "candidatosPropuestos" : ["localhost/duocode/rest/candidatos/idCandidato1", "localhost/duocode/rest/candidatos/idCandidato2"]
 }
@@ -328,5 +328,4 @@ Con el PUT corregimos una leccion (suponemos que al final esta petición post te
 {
 "error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario ya ha votado)
 }
-
 
