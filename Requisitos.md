@@ -299,7 +299,7 @@ Con el delete borramos un usuario completamente
 
 ### Duda: no se si poner el put para corregir lección con el usuario (como dijimos en la reunión si no recuerdo mal), o si ponerlo separado como está abajo en otro recurso. De todos modos para guardar los ejercicios que el usuario corrige habría que ponerlo a parte o en otro sitio. No lo tengo muy claro. Yo por mi quitaba este put, y dejaba solo los dos de mas abajo localhost/duocode/rest/correctorEjercicios y localhost/duocode/rest/correctorLecciones
 
-Con el PUT excepcionalemente de nuevo marcamos una leccion como terminada(suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
+Con el PUT excepcionalemente de nuevo marcamos una leccion como terminada(suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **PUT** {"idLeccion": "idLeccionTerminada"} ->
 
