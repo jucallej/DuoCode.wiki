@@ -2,7 +2,7 @@ Este documento está organizado con una serie de url que representan los distint
 
 Si el método tiene parámetros que necesita se especificará, y después se pondrá un ejemplo de lo que devolvería el método.
 
-Está basado en la base de datos ![](https://github.com/jucallej/DuoCode/blob/master/BD.JPG)
+Está basado en la base de datos ![](https://github.com/jucallej/DuoCode/blob/master/bd.png)
 
 ## localhost/duocode/rest/temas
 
