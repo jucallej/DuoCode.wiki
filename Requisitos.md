@@ -65,7 +65,7 @@ El get nos devuelve las lecciones que existen
 
 Con el post creamos una lección nueva (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "idEjercicios": ["idEjercicio1", "idEjercicio2"]} ->
+**POST** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "idPrerrequisitos": ["idLeccion1", "idLeccion4"]} ->
 
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 "id": "idLeccionNuevo"}
@@ -81,12 +81,13 @@ El get nos devuelve los datos de la lección, y los ejercicios que tiene la lecc
 "descripcion" : "descripción de la leccion (ej. primeros bucles para practicar)",
 "fechaCreacion": "17/11/2014",
 "ejercicios": 
-["localhost/duocode/rest/ejercicios/idEjercicio1", "localhost/duocode/ejercicios/idEjercicio2"]
+["localhost/duocode/rest/ejercicios/idEjercicio1", "localhost/duocode/ejercicios/idEjercicio2"],
+"idPrerrequisitos": ["idLeccion1", "idLeccion4"]
 }
 
 Con el put modificamos una lección (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**PUT** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "idEjercicios": ["idEjercicio1", "idEjercicio2"]} ->
+**PUT** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "idPrerrequisitos": ["idLeccion1", "idLeccion4"]} ->
 
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 "id": "idLeccionNuevo"}
