@@ -193,14 +193,15 @@ El GET devuelve la información de todos los lenguajes que hay, y su nombre desc
 **GET** ->
 
 {
-"lenguajes" : ["Java", "C++"]
+"lenguajes" : [{"nombre": "Java"}, {"nombre": "C++"}]
 }
 
 Con el post creamos un lenguaje nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **POST** {"nombre": "nombreDelLenguaje"} ->
 
-{"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
+{"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos),
+
 "nombreConfirmacion": "nombreLenguajeNuevo"}
 
 ## localhost/duocode/rest/candidatos/
