@@ -9,7 +9,7 @@ Está basado en la base de datos ![](https://github.com/jucallej/DuoCode/blob/ma
 El get nos devuelve todos los temas que existen
 
 **GET** ->
-
+Response:
 {
 "temas":
 ["localhost/duocode/rest/temas/idTema1", "localhost/duocode/rest/temas/idTema2"]
@@ -17,8 +17,14 @@ El get nos devuelve todos los temas que existen
 
 Con el post creamos un tema nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "orden": "int con el orden en el que lo quieres mostrar"} ->
+**POST** 
+Payload:
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "orden": "int con el orden en el que lo quieres mostrar"} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos) 
 
@@ -29,7 +35,7 @@ Con el post creamos un tema nuevo (suponemos que al final esta petición post te
 El get nos devuelve los datos del tema, y las lecciones que tiene el tema
 
 **GET** ->
-
+Response:
 {
 "titulo": "titulo del tema (ej. bucles)",
 "descripcion" : "descripción del tema (ej. los bucles hacen bla bla)",
@@ -41,15 +47,26 @@ El get nos devuelve los datos del tema, y las lecciones que tiene el tema
 
 Con el put modificamos el tema en su totalidad (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**PUT** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "orden": "int con el orden en el que lo quieres mostrar"} ->
+**PUT** 
+Payload:
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "orden": "int con el orden en el que lo quieres mostrar"} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
 Con el delete borramos el tema completamente
 
-**DELETE** {"idUsuario": "idDelUsuario"} ->
+**DELETE** 
 
+Header:
+{"idUsuario": "idDelUsuario"}
+ ->
+
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
@@ -58,7 +75,7 @@ Con el delete borramos el tema completamente
 El get nos devuelve las lecciones que existen
 
 **GET** ->
-
+Response:
 {
 "lecciones": 
 ["localhost/duocode/rest/lecciones/idLeccion1", "localhost/duocode/rest/lecciones/idLeccion2"]
@@ -66,8 +83,14 @@ El get nos devuelve las lecciones que existen
 
 Con el post creamos una lección nueva (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "idPrerrequisitos": ["idLeccion1", "idLeccion4"], "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece"} ->
+**POST** 
+Payload:
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion": "explicacionLarga", "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"]} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 "id": "idLeccionNuevo"}
 
@@ -76,29 +99,40 @@ Con el post creamos una lección nueva (suponemos que al final esta petición po
 El get nos devuelve los datos de la lección, y los ejercicios que tiene la lección
 
 **GET** ->
-
+Response:
 {
 "titulo": "titulo de la leccion (ej. bucles facil)",
 "descripcion" : "descripción de la leccion (ej. primeros bucles para practicar)",
+"explicacion":"explicacion larga",
 "fechaCreacion": "17/11/2014",
 "ejercicios": 
 ["localhost/duocode/rest/ejercicios/idEjercicio1", "localhost/duocode/ejercicios/idEjercicio2"],
-"idPrerrequisitos": ["idLeccion1", "idLeccion4"],
+"leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"],
 "orden": "int con el orden en el que lo quieres mostrar",
 "idTema": "int con el id del tema al que pertenece"
 }
 
 Con el put modificamos una lección (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**PUT** {"titulo": "tituloTema", "descripcion": "descripcionTema", "idUsuario": "idDelUsuario", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "idPrerrequisitos": ["idLeccion1", "idLeccion4"], "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece"} ->
+**PUT** 
+Payload:
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion":"explicacion larga", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"], "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece"} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 "id": "idLeccionNuevo"}
 
 Con el delete borramos la leccion completamente
 
-**DELETE** {"idUsuario": "idDelUsuario"} ->
+**DELETE** 
+Header:
+{"idUsuario": "idDelUsuario"}
+ ->
 
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
@@ -107,7 +141,7 @@ Con el delete borramos la leccion completamente
 El get nos devuelve los ejercicios que existen
 
 **GET** ->
-
+Response:
 {
 "ejercicios": 
 ["localhost/duocode/rest/temas/ejercicios/idEjercicio1", "localhost/duocode/rest/ejercicios/idEjercicio2"]
@@ -115,11 +149,21 @@ El get nos devuelve los ejercicios que existen
 
 Con el post creamos un ejercicio nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"idUsuario": "idDelUsuario"} ->
+**POST** 
 
+Payload:
+{
+"nombre": "nombreDelEjercicio", "enunciados":[]
+}
+
+Header:
+{"idUsuario": "idDelUsuario"}
+ ->
+
+Response:
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
-"id": "idEjercicoNuevo"}
+"id": "idEjercicioNuevo"}
 
 ## localhost/duocode/rest/ejercicios/idEjercicio
 
@@ -136,8 +180,12 @@ El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejerc
 
 Con el delete borramos un ejercicio completamente
 
-**DELETE** {"idUsuario": "idDelUsuario"} ->
+**DELETE** 
+Header:
+{"idUsuario": "idDelUsuario"}
+ ->
 
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
@@ -146,7 +194,7 @@ Con el delete borramos un ejercicio completamente
 El get nos devuelve los enunciados que existen
 
 **GET** -> 
-
+Response:
 {
 "enunciados": 
 [{"enunciado":"localhost/duocode/rest/enunciados/idEnunciado1", "nombreLenguaje": "Java"},
@@ -155,8 +203,14 @@ El get nos devuelve los enunciados que existen
 
 Con el post creamos un enunciado nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"nombreLenguaje": "nombreDelLenguaje", "codigo": "codigo del enunciado", "idUsuario": "idDelUsuario", "idDelEjercicioQueResuelve": "1"} ->
+**POST** 
+Payload:
+{"nombreLenguaje": "nombreDelLenguaje", "codigo": "codigo del enunciado", "idDelEjercicioQueResuelve": "1"} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 "id": "idEnunciadoNuevo"}
 
@@ -166,6 +220,7 @@ El get nos devuelve los datos del enunciado
 
 **GET ->**
 
+Response:
 {
 "fechaCreacion": "17/11/2014",
 "codigo": "codigo del enunciado a resolver",
@@ -175,14 +230,23 @@ El get nos devuelve los datos del enunciado
 
 Con el put modificamos un enunciado (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**PUT** {"nombreLenguaje": "nombreDelLenguaje", "codigo": "codigo del enunciado", "idUsuario": "idDelUsuario", "idDelEjercicioQueResuelve": "1"} ->
+**PUT** 
+Payload:
+{"nombreLenguaje": "nombreDelLenguaje", "codigo": "codigo del enunciado", "idDelEjercicioQueResuelve": "1"} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)}
 
 Con el delete borramos un enunciado completamente
 
-**DELETE** {"idUsuario": "idDelUsuario"} ->
-
+**DELETE** 
+Header:
+{"idUsuario": "idDelUsuario"}
+ ->
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
@@ -191,15 +255,20 @@ Con el delete borramos un enunciado completamente
 El GET devuelve la información de todos los lenguajes que hay, y su nombre descriptivo
 
 **GET** ->
-
+Response:
 {
 "lenguajes" : [{"nombre": "Java"}, {"nombre": "C++"}]
 }
 
 Con el post creamos un lenguaje nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"nombre": "nombreDelLenguaje"} ->
+**POST** 
+Payload:
+{"nombre": "nombreDelLenguaje"} ->
+Header:
+{"idUsuario": "idDelUsuario"}
 
+Response:
 {"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos),
 
 "nombreConfirmacion": "nombreLenguajeNuevo"}
@@ -209,15 +278,21 @@ Con el post creamos un lenguaje nuevo (suponemos que al final esta petición pos
 El GET devuelve todos los candidatos que hay
 
 **GET** ->
-
+Response:
 {
 "candidatos":["localhost/duocode/rest/candidatos/idCandidato1", "localhost/duocode/rest/candidatos/idCandidato2"]
 }
 
 POST generamos un nuevo candidato, y le asociamos el usuario que lo ha creado (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**POST** {"codigo": "codigoDelCandidato", "idEjercicio": "Id del ejercicio resuelto", "nombreLenguajeDestino": "id del lenguaje en le cual esta escrito el código", "nombreLenguajeOrigen": "id del lenguaje sobre el que has traducido", "idUsuario": "idDelUsuario"} -> 
+**POST** 
+Payload:
+{"codigo": "codigoDelCandidato", "idEjercicio": "Id del ejercicio resuelto", "nombreLenguajeDestino": "id del lenguaje en le cual esta escrito el código", "nombreLenguajeOrigen": "id del lenguaje sobre el que has traducido"} -> 
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {
 "error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error 
 "idCandidato": "idCandidatoX"
@@ -225,9 +300,10 @@ POST generamos un nuevo candidato, y le asociamos el usuario que lo ha creado (s
 
 ## localhost/duocode/rest/candidatos/idCandidato
 
-El GET devuelve los datos de un candiadato
+El GET devuelve los datos de un candidato
 
 **GET** ->
+Response:
 {
 "idEjercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "nombreLenguajeOrigen" : "1", "nombreLenguajeDestino : "2 lenguaje en el cual esta escrito el codigo", "codigo" : "codigo del candidato",
 "idUsuarioCreador" : "idUsuario", //El usuario que lo ha generado
@@ -240,58 +316,57 @@ El GET devuelve los datos de un candiadato
 
 PUT excepcionalmente no modificará todo el candidato, sino que servirá para que un usuario pueda votar, o modificar el voto, o eliminarlo (si ya había votado con pos y vuelve a votar con pos, su voto se borra, igual con neg) (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**PUT** {"voto": "pos", //o "neg" 
-"idUsuario": "idDelUsuario"} ->
+**PUT** 
+Payload:
+{"votar": {
+        "idUsuario": idDelUsuario,
+        "voto": 1 //o 0
+ } ->
 
+Response:
 {
 "error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario ya ha votado)
 }
 
 Con el delete borramos un candidato completamente
 
-**DELETE** {"idUsuario": "idDelUsuario"} ->
+**DELETE** 
+Header:
+{"idUsuario": "idDelUsuario"}
+->
 
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
 ## localhost/duocode/rest/usuarios/
 
-El GET devuelve el id del usuario para consultar los datos con más precisión. La idea es que el usuario pueda cambiar de correo o nick sin problema (hay servicios que no te dejan ej. spotify y puede estar bien permitirlo)
-
-**GET** {"correo/nick": "O como lo identifiquemos"} ->
-
-{
-"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. no existe usuario para ese correo/nick lo que sea)
-"usuario" : "localhost/duocode/rest/usuario/idUsuario"
-}
-
 El GET devuelve todos los usuarios, solo si lo pide un administrador (suponemos que al final esta petición get tendrá que ir con una contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando no comprobaremos ni le pasaremos la contraseña ni nada similar)
 
-**GET** {"idUsuario": "idUsuarioAdministrador"} ->
+**GET**
+Header:
+{"idUsuario": "idDelUsuario"}
+->
 
+Response:
 {
 "error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. no existe usuario para ese correo/nick lo que sea)
 "usuarios" : ["localhost/duocode/rest/usuario/idUsuario1", "localhost/duocode/rest/usuario/idUsuario2"]
-}
-
-POST generamos un nuevo usuario. Esto se rellenará con mas datos en el futuro cuando decidamos el tipo de login
-
-**POST** {"informacionVaria": "informacionVaria"} -> 
-
-{
-"error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error
-"idUsuario": "idUsuario"
 }
 
 ## localhost/duocode/rest/usuarios/idUsuario
 
 El GET devuelve la informacion asociada a un usuario (suponemos que al final esta petición get tendrá que ir con una contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando no comprobaremos ni le pasaremos la contraseña ni nada similar)
 
-**GET** ->
+**GET** 
 
+Header:
+{"idUsuario": "idDelUsuario"}
+->
+
+Response:
 {
 "nick" : "nickDelUsuairo",
-//Información varia que se ira ampliando
 
 "leccionesCompletadas" : ["localhost/duocode/rest/lecciones/idLeccion1", "localhost/duocode/rest/lecciones/idLeccion2"],
 
@@ -306,8 +381,12 @@ El GET devuelve la informacion asociada a un usuario (suponemos que al final est
 
 Con el delete borramos un usuario completamente
 
-**DELETE** {"idUsuario": "idDelUsuario"} ->
+**DELETE** 
+Header:
+{"idUsuario": "idDelUsuario"}
+->
 
+Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
 
@@ -315,8 +394,12 @@ Con el delete borramos un usuario completamente
 
 El GET devuelve todos los envios para que un administrador pueda tener información de los envios (el usuario ya los consigue con el get de usuariso/idUsuario) (suponemos que al final esta petición get tendrá que ir con una contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando no comprobaremos ni le pasaremos la contraseña ni nada similar)
 
-**GET** {"idUsuario" : "idDelUsuario"} ->
+**GET** 
+Header:
+{"idUsuario": "idDelUsuario"}
+->
 
+Response:
 {
 "envios" : [
 {"idUsuario": "idUsuario1", "historialEjercicios" : [{"idEnvio": "1", "ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "nombreLenguajeOrigien": "Java", "nombreLenguajeDestino": "C++", "codigo": "codigo enviado", "fecha": "17/11/2014", "puntuacion" : "2 (suponemos que será un int y que a partir de un umbral lo consideraremos correcto)"},
@@ -327,10 +410,16 @@ El GET devuelve todos los envios para que un administrador pueda tener informaci
 ]
 }
 
-Con el PUT corregimos un ejercicio, y también se comprobará si se ha completado la lección y en caso afirmativo se marcará como completada en la BD (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
+Con el PUT corregimos un ejercicio, y también se comprobará si se ha completado la lección y en caso afirmativo se marcará como completada en la BD (suponemos que al final esta petición PUT tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
-**PUT** {"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "nombreLenguajeOrigien": "Java", "nombreLenguajeDestino": "C++", "codigo": "codigo enviado en el lenguaje de destino", "idUsuario" : "idDelUsuario"} ->
+**PUT** 
+Payload:
+{"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "nombreLenguajeOrigien": "Java", "nombreLenguajeDestino": "C++", "codigo": "codigo enviado en el lenguaje de destino"} ->
 
+Header:
+{"idUsuario": "idDelUsuario"}
+
+Response:
 {
 "error" : "no", //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario ya ha votado)
 
