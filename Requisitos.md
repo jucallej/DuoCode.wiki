@@ -9,6 +9,7 @@ Está basado en la base de datos ![](https://github.com/jucallej/DuoCode/blob/ma
 El get nos devuelve todos los temas que existen
 
 **GET** ->
+
 Response:
 {
 "temas":
@@ -18,8 +19,9 @@ Response:
 Con el post creamos un tema nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **POST** 
+
 Payload:
-{"titulo": "tituloTema", "descripcion": "descripcionTema", "orden": "int con el orden en el que lo quieres mostrar"} ->
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "orden": "int con el orden en el que lo quieres mostrar"}
 
 Header:
 {"idUsuario": "idDelUsuario"}
@@ -35,6 +37,7 @@ Response:
 El get nos devuelve los datos del tema, y las lecciones que tiene el tema
 
 **GET** ->
+
 Response:
 {
 "titulo": "titulo del tema (ej. bucles)",
@@ -48,8 +51,9 @@ Response:
 Con el put modificamos el tema en su totalidad (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **PUT** 
+
 Payload:
-{"titulo": "tituloTema", "descripcion": "descripcionTema", "orden": "int con el orden en el que lo quieres mostrar"} ->
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "orden": "int con el orden en el que lo quieres mostrar"} 
 
 Header:
 {"idUsuario": "idDelUsuario"}
@@ -64,7 +68,6 @@ Con el delete borramos el tema completamente
 
 Header:
 {"idUsuario": "idDelUsuario"}
- ->
 
 Response:
 {"error" : "no", 
@@ -75,6 +78,7 @@ Response:
 El get nos devuelve las lecciones que existen
 
 **GET** ->
+
 Response:
 {
 "lecciones": 
@@ -84,8 +88,9 @@ Response:
 Con el post creamos una lección nueva (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **POST** 
+
 Payload:
-{"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion": "explicacionLarga", "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"]} ->
+{"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion": "explicacionLarga", "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"]}
 
 Header:
 {"idUsuario": "idDelUsuario"}
@@ -99,6 +104,7 @@ Response:
 El get nos devuelve los datos de la lección, y los ejercicios que tiene la lección
 
 **GET** ->
+
 Response:
 {
 "titulo": "titulo de la leccion (ej. bucles facil)",
@@ -115,6 +121,7 @@ Response:
 Con el put modificamos una lección (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **PUT** 
+
 Payload:
 {"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion":"explicacion larga", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"], "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece"} ->
 
@@ -128,6 +135,7 @@ Response:
 Con el delete borramos la leccion completamente
 
 **DELETE** 
+
 Header:
 {"idUsuario": "idDelUsuario"}
  ->
@@ -141,6 +149,7 @@ Response:
 El get nos devuelve los ejercicios que existen
 
 **GET** ->
+
 Response:
 {
 "ejercicios": 
@@ -171,6 +180,7 @@ El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejerc
 
 **GET** -> 
 
+Response:
 {
 "fechaCreacion": "17/11/2014",
 "enunciados": 
@@ -180,7 +190,8 @@ El get nos devuelve los datos del ejercicio, y los enunciados que tiene el ejerc
 
 Con el delete borramos un ejercicio completamente
 
-**DELETE** 
+**DELETE**
+ 
 Header:
 {"idUsuario": "idDelUsuario"}
  ->
@@ -194,6 +205,7 @@ Response:
 El get nos devuelve los enunciados que existen
 
 **GET** -> 
+
 Response:
 {
 "enunciados": 
@@ -204,6 +216,7 @@ Response:
 Con el post creamos un enunciado nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **POST** 
+
 Payload:
 {"nombreLenguaje": "nombreDelLenguaje", "codigo": "codigo del enunciado", "idDelEjercicioQueResuelve": "1"} ->
 
@@ -218,7 +231,7 @@ Response:
 
 El get nos devuelve los datos del enunciado
 
-**GET ->**
+**GET** ->
 
 Response:
 {
@@ -231,6 +244,7 @@ Response:
 Con el put modificamos un enunciado (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **PUT** 
+
 Payload:
 {"nombreLenguaje": "nombreDelLenguaje", "codigo": "codigo del enunciado", "idDelEjercicioQueResuelve": "1"} ->
 
@@ -243,9 +257,10 @@ Response:
 Con el delete borramos un enunciado completamente
 
 **DELETE** 
+
 Header:
 {"idUsuario": "idDelUsuario"}
- ->
+
 Response:
 {"error" : "no", 
 //Si error es no todo ha ido bien, si es si, o tiene otra mensaje descriptivo ha habido un error (ej. el usuario no tiene permisos)
@@ -255,6 +270,7 @@ Response:
 El GET devuelve la información de todos los lenguajes que hay, y su nombre descriptivo
 
 **GET** ->
+
 Response:
 {
 "lenguajes" : [{"nombre": "Java"}, {"nombre": "C++"}]
@@ -263,8 +279,10 @@ Response:
 Con el post creamos un lenguaje nuevo (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **POST** 
+
 Payload:
-{"nombre": "nombreDelLenguaje"} ->
+{"nombre": "nombreDelLenguaje"} 
+
 Header:
 {"idUsuario": "idDelUsuario"}
 
@@ -278,6 +296,7 @@ Response:
 El GET devuelve todos los candidatos que hay
 
 **GET** ->
+
 Response:
 {
 "candidatos":["localhost/duocode/rest/candidatos/idCandidato1", "localhost/duocode/rest/candidatos/idCandidato2"]
@@ -286,8 +305,9 @@ Response:
 POST generamos un nuevo candidato, y le asociamos el usuario que lo ha creado (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **POST** 
+
 Payload:
-{"codigo": "codigoDelCandidato", "idEjercicio": "Id del ejercicio resuelto", "nombreLenguajeDestino": "id del lenguaje en le cual esta escrito el código", "nombreLenguajeOrigen": "id del lenguaje sobre el que has traducido"} -> 
+{"codigo": "codigoDelCandidato", "idEjercicio": "Id del ejercicio resuelto", "nombreLenguajeDestino": "id del lenguaje en le cual esta escrito el código", "nombreLenguajeOrigen": "id del lenguaje sobre el que has traducido"}  
 
 Header:
 {"idUsuario": "idDelUsuario"}
@@ -303,6 +323,7 @@ Response:
 El GET devuelve los datos de un candidato
 
 **GET** ->
+
 Response:
 {
 "idEjercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "nombreLenguajeOrigen" : "1", "nombreLenguajeDestino : "2 lenguaje en el cual esta escrito el codigo", "codigo" : "codigo del candidato",
@@ -311,17 +332,19 @@ Response:
 "votos" :
 [
 {idUsuarioVoto":"idUsuarioVoto1", "voto": "pos"},
-{idUsuarioVoto":"idUsuarioVoto2", "voto": "neg"}]
+{idUsuarioVoto":"idUsuarioVoto2", "voto": "neg"}
+]
 }
 
 PUT excepcionalmente no modificará todo el candidato, sino que servirá para que un usuario pueda votar, o modificar el voto, o eliminarlo (si ya había votado con pos y vuelve a votar con pos, su voto se borra, igual con neg) (suponemos que al final esta petición post tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **PUT** 
+
 Payload:
 {"votar": {
         "idUsuario": idDelUsuario,
         "voto": 1 //o 0
- } ->
+}
 
 Response:
 {
@@ -331,9 +354,9 @@ Response:
 Con el delete borramos un candidato completamente
 
 **DELETE** 
+
 Header:
 {"idUsuario": "idDelUsuario"}
-->
 
 Response:
 {"error" : "no", 
@@ -344,6 +367,7 @@ Response:
 El GET devuelve todos los usuarios, solo si lo pide un administrador (suponemos que al final esta petición get tendrá que ir con una contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando no comprobaremos ni le pasaremos la contraseña ni nada similar)
 
 **GET**
+
 Header:
 {"idUsuario": "idDelUsuario"}
 ->
@@ -382,9 +406,9 @@ Response:
 Con el delete borramos un usuario completamente
 
 **DELETE** 
+
 Header:
 {"idUsuario": "idDelUsuario"}
-->
 
 Response:
 {"error" : "no", 
@@ -395,6 +419,7 @@ Response:
 El GET devuelve todos los envios para que un administrador pueda tener información de los envios (el usuario ya los consigue con el get de usuariso/idUsuario) (suponemos que al final esta petición get tendrá que ir con una contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando no comprobaremos ni le pasaremos la contraseña ni nada similar)
 
 **GET** 
+
 Header:
 {"idUsuario": "idDelUsuario"}
 ->
@@ -413,6 +438,7 @@ Response:
 Con el PUT corregimos un ejercicio, y también se comprobará si se ha completado la lección y en caso afirmativo se marcará como completada en la BD (suponemos que al final esta petición PUT tendrá que ir con un usuario y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
 **PUT** 
+
 Payload:
 {"ejercicio" : "localhost/duocode/rest/ejercicios/idEjercicio1", "nombreLenguajeOrigien": "Java", "nombreLenguajeDestino": "C++", "codigo": "codigo enviado en el lenguaje de destino"} ->
 
