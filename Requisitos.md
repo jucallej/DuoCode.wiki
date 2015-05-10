@@ -120,10 +120,15 @@ Response:
 
 Con el put modificamos una lección (suponemos que al final esta petición post tendrá que ir con un usuario (que sea administrador) y contraseña ya sea median la propia petición http, mediante digest, o lo que usemos al final. Al principio para ir probando le pasaremos el id del usuario, aunque esto podrá cambiar)
 
+Si el usuario quiere marcar como completada la lección, rellenará "idUsuarioCompletaLeccion" y "lenguajeCompletadoLeccion". Si el administrador quiere modificar la lección rellenará "leccion".
+
 **PUT** 
 
 Payload:
-{"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion":"explicacion larga", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"], "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece"} ->
+{"idUsuarioCompletaLeccion" : "idUsuario que cree que ha completado la leccion (se comprueba que ha acertado los ej) (inexistente si es para modificar la leccion)",
+"lenguajeCompletadoLeccion" : "lenguaje en el que el usuario cree que ha completado la leccion (inexistente si es para modificar la leccion)",
+"leccion" : {"titulo": "tituloTema", "descripcion": "descripcionTema", "explicacion":"explicacion larga", "idEjercicios": ["idEjercicio1", "idEjercicio2"], "leccionesDesbloqueadoras": ["idLeccion1", "idLeccion4"], "orden": "int con el orden en el que lo quieres mostrar", "idTema": "int con el id del tema al que pertenece"}
+}->
 
 Header:
 {"idUsuario": "idDelUsuario"}
